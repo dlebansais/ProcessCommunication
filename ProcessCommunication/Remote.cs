@@ -78,8 +78,6 @@ public static class Remote
     /// <returns>The channel if successul; otherwise, <see langword="null"/>.</returns>
     public static async Task<IChannel?> LaunchAndOpenChannelAsync(string pathToProcess, Guid channelGuid, string? arguments = null)
     {
-        Channel? Result = null;
-
         CreationStopwatch.Start();
 
         try
@@ -107,20 +105,14 @@ public static class Remote
             Channel.Open();
 
             if (Channel.IsOpen)
-            {
-                Result = Channel;
-                Channel = null;
-                break;
-            }
+                return Channel;
             else
-            {
                 await Task.Delay(100).ConfigureAwait(false);
-            }
         }
 
-        Channel?.Dispose();
+        Channel.Dispose();
 
-        return Result;
+        return null;
     }
 
     /// <summary>
@@ -180,8 +172,6 @@ public static class Remote
     /// <returns>The channel if successul; otherwise, <see langword="null"/>.</returns>
     public static async Task<IMultiChannel?> LaunchAndOpenChannelAsync(string pathToProcess, Guid channelGuid, int channelCount, string? arguments = null)
     {
-        MultiChannel? Result = null;
-
         CreationStopwatch.Start();
 
         try
@@ -209,20 +199,14 @@ public static class Remote
             Channel.Open();
 
             if (Channel.IsOpen)
-            {
-                Result = Channel;
-                Channel = null;
-                break;
-            }
+                return Channel;
             else
-            {
                 await Task.Delay(100).ConfigureAwait(false);
-            }
         }
 
-        Channel?.Dispose();
+        Channel.Dispose();
 
-        return Result;
+        return null;
     }
 
     /// <summary>
